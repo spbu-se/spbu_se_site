@@ -21,7 +21,7 @@ dependencies = [
     "python-dateutil>=2",
     "SQLAlchemy==2.1.10",
     "textile==4.0.5",
-    "zipp==4.1.0",
+    "zipp==4.1.2",
     "yadisk==3.5.0",
     "pandas~=3.1.0",
     "openpyxl~=3.1.5",
