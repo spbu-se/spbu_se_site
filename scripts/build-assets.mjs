@@ -32,7 +32,7 @@ const jsOut = path.join(assets, "js", "quick-website.min.js");
 const dynamicPrefixes = [
   "popover-", "swiper-", "select2-", "flatpickr-", "fc-", "hljs-",
   "countdown-", "scroll-", "ps-", "tagsinput-", "label-", "toast-",
-  "tooltip-", "g-sidenav-", "sidenav-", "omnisearch-",
+  "tooltip-", "g-sidenav-", "sidenav-", "omnisearch-", "dropdown-",
 ];
 
 // Glob patterns need forward slashes even on Windows (purgecss uses `glob`).

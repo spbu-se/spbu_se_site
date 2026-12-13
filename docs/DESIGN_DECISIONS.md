@@ -617,3 +617,59 @@ and avoid a jQuery dependency.
 the remaining ~14 templates follow. `bootstrap-notify` (`$.notify`) stays wired
 only to demo buttons. Checklist: `docs/AI_AGENTS.md §Confusing-behaviour check`;
 rationale: `[[SEO_A11Y_ROADMAP.md#UX-feedback-pattern]]`.
+
+## 2026-12-13: Admin diplomathemes table UX — collapse actions, set column list, add search
+
+**Context**: The admin diplomathemes list page (`/admin/diplomathemes/`) shows all
+13 model columns by default (no `column_list` set), has no search, and renders
+3-5 separate action buttons per row (Details, Edit, Delete, Archive/Reopen) each
+in its own `<form>` with CSRF token. Pagination shows only page numbers — no
+previous/next. The page is functional but hard to use: horizontal scrolling,
+crowded action column, no way to search.
+
+**User story**: As an admin, I need to review and manage diploma themes quickly.
+I need to see title, status, author, company at a glance. I need to search by
+title. I need one-click access to common actions without visual clutter.
+
+**Decision**:
+
+1. **Set explicit `column_list`** on `SeAdminModelViewDiplomaThemes` to:
+   `("title", "status", "author", "company", "levels", "supervisor", "consultant")`
+   — the 7 most useful columns. Hide internal IDs and large text fields from the
+   list view (they remain editable in the detail/edit forms).
+1. **Add `search_fields`**: `("title", "description", "requirements")` — same as
+   the reviewer view.
+1. **Collapse per-row actions into a dropdown**: replace 3-5 separate buttons
+   with a single "Actions" dropdown containing menu items for each action. Each
+   menu item keeps its existing `<form>` with CSRF — no behavioral change.
+1. **Add status badges**: render status as colored Bootstrap badges instead of
+   raw text.
+1. **Add previous/next pagination**: add prev/next links alongside page numbers.
+1. **Make title a link column**: same pattern as the reviewer view — click title
+   to open details.
+1. **No change to the reviewer view** (`SeAdminModelViewReviewDiplomaThemes`) —
+   it already has a focused 7-column list with search.
+
+**Rationale**:
+
+- Setting `column_list` is the biggest UX win — 13 columns → 7 cuts horizontal
+  scroll by nearly half.
+- Search is the most requested missing feature for a list with hundreds of rows.
+- Action dropdown reduces per-row visual noise from 5 buttons to 1.
+- Status badges make the list scannable at a glance.
+- Keeping per-row `<form>` elements inside the dropdown avoids any behavioral
+  regression — no CSRF handling changes, no JS dependency.
+- No changes to reviewer view means no risk of regressing the review workflow.
+
+**Alternatives considered**:
+
+- Replace forms with AJAX links — riskier, requires JS error handling, CSRF
+  header management. Deferred to a future iteration.
+- Replace table with cards — too radical for a data-heavy admin tool. The table
+  is appropriate; it just needs fewer columns and better action layout.
+- htmx for pagination — adds a dependency. Deferred.
+
+**Consequences / tech debt**: The action dropdown makes multi-step actions
+(archive all, bulk reopen) slightly harder to discover since they move from the
+top toolbar into the per-row context. The bulk archive buttons remain at the top
+as before.

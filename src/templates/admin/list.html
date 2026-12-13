@@ -92,6 +92,21 @@
               <td>
                 {% if col == link_col %}
                   <a href="{{ row_target }}">{{ item | attr(col) }}</a>
+                {% elif col == "status" %}
+                  {% set val = item | attr(col) %}
+                  {% if val == 0 %}
+                    <span class="badge badge-warning">На проверке</span>
+                  {% elif val == 1 %}
+                    <span class="badge badge-info">Требуется доработка</span>
+                  {% elif val == 2 %}
+                    <span class="badge badge-success">Одобрена</span>
+                  {% elif val == 3 %}
+                    <span class="badge badge-secondary">В архиве</span>
+                  {% elif val == 4 %}
+                    <span class="badge badge-danger">Отклонена</span>
+                  {% else %}
+                    {{ val }}
+                  {% endif %}
                 {% elif col in column_formatters %}
                   {{ column_formatters[col](item) }}
                 {% elif col in choices %}
@@ -107,58 +122,77 @@
               </td>
             {% endfor %}
             <td>
-              <a href="{{ url_for(endpoint + '.details_view', id=item | attr(pk) ) }}"
-                 class="btn btn-sm btn-outline-info">Details</a>
-              {% if can_edit %}
-                <a href="{{ url_for(endpoint + '.edit_view', id=item | attr(pk) ) }}"
-                   class="btn btn-sm btn-outline-warning">Edit</a>
-              {% endif %}
-              {% if can_delete %}
-                <form method="POST"
-                      action="{{ url_for(endpoint + '.delete_view') }}"
-                      style="display:inline">
-                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                  <input type="hidden" name="id" value="{{ item | attr(pk) }}">
-                  <button type="submit"
-                          class="btn btn-sm btn-outline-danger"
-                          data-confirm-delete="true">Delete</button>
-                </form>
-              {% endif %}
-              {% if archive_enabled %}
-                {% if (item | attr(archive_status_field)) == archived_value %}
-                  <form method="POST"
-                        action="{{ url_for(endpoint + '.reopen_view') }}"
-                        style="display:inline">
-                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                    <input type="hidden" name="id" value="{{ item | attr(pk) }}">
-                    <button type="submit" class="btn btn-sm btn-outline-info">Вернуть</button>
-                  </form>
-                {% else %}
-                  <form method="POST"
-                        action="{{ url_for(endpoint + '.archive_view') }}"
-                        style="display:inline">
-                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                    <input type="hidden" name="id" value="{{ item | attr(pk) }}">
-                    <button type="submit" class="btn btn-sm btn-outline-secondary">В архив</button>
-                  </form>
-                {% endif %}
-              {% endif %}
+              <div class="dropdown">
+                <button class="btn btn-sm btn-outline-secondary dropdown-toggle"
+                        type="button"
+                        data-toggle="dropdown">Действия</button>
+                <div class="dropdown-menu">
+                  <a class="dropdown-item"
+                     href="{{ url_for(endpoint + '.details_view', id=item | attr(pk) ) }}">Просмотр</a>
+                  {% if can_edit %}
+                    <a class="dropdown-item"
+                       href="{{ url_for(endpoint + '.edit_view', id=item | attr(pk) ) }}">Редактировать</a>
+                  {% endif %}
+                  {% if can_delete %}
+                    <div class="dropdown-divider"></div>
+                    <form method="POST"
+                          action="{{ url_for(endpoint + '.delete_view') }}"
+                          style="display:inline">
+                      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                      <input type="hidden" name="id" value="{{ item | attr(pk) }}">
+                      <button type="submit"
+                              class="dropdown-item text-danger"
+                              data-confirm-delete="true">Удалить</button>
+                    </form>
+                  {% endif %}
+                  {% if archive_enabled %}
+                    <div class="dropdown-divider"></div>
+                    {% if (item | attr(archive_status_field)) == archived_value %}
+                      <form method="POST"
+                            action="{{ url_for(endpoint + '.reopen_view') }}"
+                            style="display:inline">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="id" value="{{ item | attr(pk) }}">
+                        <button type="submit" class="dropdown-item">Вернуть из архива</button>
+                      </form>
+                    {% else %}
+                      <form method="POST"
+                            action="{{ url_for(endpoint + '.archive_view') }}"
+                            style="display:inline">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="id" value="{{ item | attr(pk) }}">
+                        <button type="submit" class="dropdown-item">В архив</button>
+                      </form>
+                    {% endif %}
+                  {% endif %}
+                </div>
+              </div>
             </td>
           </tr>
         {% endfor %}
       </tbody>
     </table>
   </div>
-  <nav>
-    <ul class="pagination">
+  <nav aria-label="Page navigation">
+    <ul class="pagination justify-content-center">
       {% set total_pages = ((total - 1) // page_size) + 1 %}
+      <li class="page-item {{ 'disabled' if page <= 1 }}">
+        <a class="page-link"
+           href="?page={{ page - 1 }}&sort={{ sort }}&desc={{ desc }}{% if filter_qs %}&{{ filter_qs }}{% endif %}"
+           tabindex="{{ '-1' if page <= 1 }}">« Назад</a>
+      </li>
       {% for p in range(1, total_pages + 1) %}
         <li class="page-item {{ 'active' if p == page }}">
           <a class="page-link"
              href="?page={{ p }}&sort={{ sort }}&desc={{ desc }}{% if filter_qs %}&{{ filter_qs }}{% endif %}">{{ p }}</a>
         </li>
       {% endfor %}
+      <li class="page-item {{ 'disabled' if page >= total_pages }}">
+        <a class="page-link"
+           href="?page={{ page + 1 }}&sort={{ sort }}&desc={{ desc }}{% if filter_qs %}&{{ filter_qs }}{% endif %}">Вперед »</a>
+      </li>
     </ul>
+    <p class="text-muted text-center small">Всего: {{ total }}</p>
   </nav>
   {% if has_link_col %}<style nonce="{{ csp_nonce() }}">tr[data-href] { cursor: pointer; }</style>{% endif %}
   <script nonce="{{ csp_nonce() }}">
