@@ -3,6 +3,7 @@
 
 from flask import abort, flash, redirect, render_template, request, session, url_for
 from flask_login import current_user
+from markupsafe import Markup
 from sqlalchemy import inspect
 from wtforms import SelectField, TextAreaField
 
@@ -73,6 +74,30 @@ def _notify_themes_archived(author_id: int, titles: list[str]) -> None:
             title=", ".join(titles),
         ),
     )
+
+
+def _user_short_name(user):
+    """Render user as 'Surname I.O.' with mail icon tooltip."""
+    if not user:
+        return ""
+    parts = []
+    if user.last_name:
+        parts.append(user.last_name)
+    initials = ""
+    if user.first_name:
+        initials += user.first_name[0].upper() + "."
+    if user.middle_name:
+        initials += user.middle_name[0].upper() + "."
+    if initials:
+        parts.append(initials)
+    name = " ".join(parts)
+    if user.email:
+        icon = Markup(
+            '<a href="mailto:{email}" class="ml-1" title="{email}">'
+            '<i class="fas fa-envelope-open text-muted" aria-hidden="true"></i></a>'
+        ).format(email=user.email)
+        return Markup("{} {}").format(name, icon)
+    return Markup("{}").format(name)
 
 
 def _accessible(level):
@@ -267,6 +292,11 @@ class SeAdminModelViewDiplomaThemes(_ActiveStaffSupervisorMixin, RestrictedCrudV
         "author": "Автор темы (кто предложил)",
     }
     column_choices = {"status": list(DIPLOMA_THEME_STATUS_OPTIONS)}
+    column_formatters = {
+        "author": lambda item: _user_short_name(item.author),
+        "supervisor": lambda item: _user_short_name(item.supervisor),
+        "consultant": lambda item: _user_short_name(item.consultant),
+    }
     form_overrides = {
         "description": TextAreaField,
         "requirements": TextAreaField,
