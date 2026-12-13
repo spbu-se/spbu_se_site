@@ -27,6 +27,7 @@ dependencies = [
     "openpyxl~=3.1.5",
     "transliterate==1.10.2",
     "gunicorn==27.0.1",
+    "soupsieve>=3.0.2",
 ]
 
 [dependency-groups]
