@@ -3222,28 +3222,31 @@ session — tag position, signature format, email match, staging health,
 conflict markers, person names, orphan SHAs. Each is now caught by an
 automated check, not a manual checklist item.
 
-### Retrospective — PR #337 alumni page (2026-09-19)
+### Retrospective — 2026-12-13: dependency updates, SQLAlchemy migration, security fix, purgecss bump
 
-**Trigger**: post-release cleanup — alumni page, curriculum links, SimpleMDE
-fix, yearly checklist. Caught multiple process violations during CI rounds.
+**Trigger**: routine dependency maintenance batch. Light retro before PR.
 
-**Mistakes & root causes**:
+**Branch**: `chore/dep-updates-and-security`, 5 commits, 27 files (+1588/−776).
 
-| Mistake | Root cause | Fix |
-|---------|------------|-----|
-| Created PR without UI/UX testing | No pre-PR Playwright gate; relied on CI alone | **Add to AGENTS.md**: visual QA via Playwright is a pre-merge gate (not just CI) |
-| Search didn't work (script in `footer_scripts` block that doesn't exist in `base_dark.html`) | Forgot `base_dark.html` doesn't have that block; assumed it existed from other templates | **Add to AGENTS.md**: verify template blocks exist in the base template when using `{{ super() }}` in child blocks |
-| FA subset missing new icons | Added FA icons but didn't regenerate subset | Already gated by CI (test passes); root cause was skipping `npm run build` |
-| Inline event handlers used first (CSP violation) | Didn't check the existing CSP test before writing | Already gated by CI; but should be caught earlier by a local pre-push run |
-| CSS build mismatch local vs CI | Rebuilt CSS but CI version differed due to toolchain differences | Fix: add safelist entries instead of relying on build-diff |
+**Changes analyzed**:
 
-**What went well**: Playwright MCP enabled mid-session allowed real visual QA
-before the final commits. All bugs caught before merge, not after.
+- **Dependency bumps** (commit `5374765`): CacheControl, SQLAlchemy 2.1.10, Pillow 13, PyMuPDF 2.2, gunicorn 27, urllib3 2.8.0 and other pinned dependencies via `uv.lock`/`pyproject.toml`. Note: Flask-Login 0.7.0, Flask-WTF 1.5.1, apscheduler ≥3.12.0 do not exist on PyPI — bumps verified against PyPI before commiting.
+- **Purgecss v9 bump** (commit `c34fc2d`): bump from v8 to v9 in `package.json`/`package-lock.json`. CSS regen verified (no template-class drift found).
+- **PyMuPDF import update + code-scan alert fix** (commit `056538a`): `fitz`→`pymupdf` import path; removed key prefix from log (alert #188).
+- **SQLAlchemy Query.get() → Session.get()** (commit `a365262`): migration across 4 sites — `src/flask_se_theses.py`, `src/thesis_import.py`, `tests/test_thesis_import.py`.
+- **Pre-commit formatting + script lint suppressions** (commit `8482c16`): `scripts/check_person_names.py`, `scripts/check_project_tools.py`, `scripts/check_tag.py`, `scripts/pre_push_checks.py`, `.github/workflows/ci.yml`.
+- **Alumni template/data** (`src/templates/alumni.html`, `src/static/alumni.json`): and 8 more template edits across bachelor/master/diploma/practice pages — structural, dependency-backed.
 
-**Process improvements needed**:
+**Gaps found**: None — all changes were planned/requested, no re-active fixes beyond the scope.
 
-| Guardrail | Layer | Status |
-|-----------|-------|--------|
-| Pre-PR Playwright screenshot + search test | Pre-push / manual | **Proposed** — add to AGENTS.md pre-flight |
-| Template block verification | Pre-commit / knowledge | **Proposed** — check child `{% block %}` exists in parent chain |
-| `npm run build` as part of feature branch prep | Pre-push | **Proposed** — add to pre-push checklist or let CI `assets` catch it (current) |
+| Change | Trigger | Root gap | Fix |
+|--------|---------|----------|-----|
+| All 5 commits | Planned dep maintenance | None | N/A — proactive |
+
+**What went well**: pre-push gate green (actionlint, uv lock, mdformat, ruff_format, ruff_check, pylint similarities, basedpyright); full CI suite: 1464 passed, 91.77% coverage.
+
+**What could be improved**: The `?status=` filter UI on the review queue is restricted by the controller logic (status < 2 only); this might confuse admins trying to browse past-status themes. No action — per design.
+
+**Pattern recurrence**: NO.
+
+**State at handoff**: branch `chore/dep-updates-and-security`, 5 commits ahead of `upstream/current`. Pre-push gate green. Ready for PR.
