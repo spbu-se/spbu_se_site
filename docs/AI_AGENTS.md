@@ -370,3 +370,10 @@ through the shared partial — do not hand-roll per-template alert markup.
 A spawned worker owns the files in its scope and nothing else. It must not leak state across the orchestration boundary — no stashes left behind, no branches switched, no dirty files outside its assigned scope. If a subagent stashes to get a clean state, it pops before completing. If it needs a different branch, it communicates the need to the orchestrator rather than switching itself.
 
 Before the orchestrator marks a task complete, it verifies the subagent left no residual state: `git stash list` is empty, `git status --short` shows only the subagent's intended files.
+
+## Pattern rules
+
+- **Verify release data from live sources** — before writing release notes or
+  creating a release tag, query `gh release list` for the actual previous release
+  tag. Never hardcode or assume a previous release tag from memory. Wrong tag
+  = wrong PR list = wrong release notes.

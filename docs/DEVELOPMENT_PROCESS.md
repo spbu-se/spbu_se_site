@@ -545,7 +545,11 @@ Versioning is date-based — every release is tagged `vYYYY.MM.DD` (see
    items (summer-school year, TESTING reference, roadmap marks) are fixed in the
    release commit; §B check-only items are verified. The sitemap lastmod and
    footer copyright are auto-derived (no bump needed — see checklist B14).
-1. Determine the previous release tag: `gh release list --repo spbu-se/spbu_se_site`
+1. **Determine the previous release tag** — query live data, do NOT hardcode:
+   `gh release list --repo spbu-se/spbu_se_site --limit 10 --json tagName,isDraft`
+   Filter to the latest published (non-draft) tag. Using a guessed or assumed
+   tag instead of querying live data is a process violation — the tag determines
+   the PR list, compare link, and dependency context.
 1. Run the `release-notes` skill (`docs/AI_AGENTS.md §Skills`) to generate
    `.tmp/release-notes.md` — Part 1 plain-English user summary, Part 2 developer
    changelog (dependencies table, major changes, contributors, compare link).
