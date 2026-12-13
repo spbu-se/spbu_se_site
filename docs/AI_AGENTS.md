@@ -296,6 +296,8 @@ Each stub (`SKILL.md`) points to the canonical source in `.skills/<name>/README.
 | `pause.md` | Graceful exit — save session state |
 | `finalize.md` | Run PR gate and squash-merge to current |
 
+**Skill-load gate**: every task that touches a documented area (release, testing, audit, review, etc.) must load the corresponding `.skills/<name>/README.md` before the first tool call. A subagent dispatched without loading its required skill is a process violation — the orchestrator must verify the skill was loaded before accepting the subagent's output.
+
 ## CI discipline
 
 Quality management policy (`[[QUALITY_MANAGEMENT.md#CI-Discipline]]`) defines why:

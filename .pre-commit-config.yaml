@@ -51,6 +51,11 @@ repos:
         exclude: ^src/static/assets/libs/
         stages: [pre-commit]
       - id: check-merge-conflict
+        name: Check for merge conflict markers (including escaped)
+        entry: bash -c 'rg -n "^<<<<<<< |^=======$|^>>>>>>> |(\\\\<){3} |\\\\=======$|^> > > > > > >$" .skills/ AGENTS.md docs/ -g "*.md" -g "!**/libs/**" 2>/dev/null | rg -q . && exit 1 || exit 0'
+        language: system
+        pass_filenames: false
+        always_run: true
         stages: [pre-commit]
       - id: check-added-large-files
         stages: [pre-commit]
