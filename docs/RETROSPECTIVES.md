@@ -3249,4 +3249,14 @@ automated check, not a manual checklist item.
 
 **Pattern recurrence**: NO.
 
-**State at handoff**: branch `chore/dep-updates-and-security`, 5 commits ahead of `upstream/current`. Pre-push gate green. Ready for PR.
+**State at handoff**: branch `fix/admin-diplomathemes-table-scroll`, 1 commit ahead of `upstream/current`. Pre-push gate not yet run (post-retro commit pending). PR ready for merge.
+
+### Retrospective — 2026-12-13: admin diplomathemes table horizontal scroll
+
+Branch `fix/admin-diplomathemes-table-scroll` — 1 commit (`039df15`). PR2 fix: added `<div class="table-responsive">` wrapper to admin list view template and rebuilt min CSS.
+
+**Changes analyzed**: 2 files (`src/templates/admin/list.html`, `src/static/assets/css/quick-website.min.css`), +75/-73 lines.
+
+**Gaps found**: None — planned fix, single scope, no efficiency issues. The `table-responsive` wrapper is a standard Bootstrap pattern; wrapping the entire `<table>` element rather than individual cells avoids layout fragmentation.
+
+**Pattern recurrence**: NO.
