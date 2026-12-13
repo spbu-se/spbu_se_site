@@ -35,6 +35,8 @@ Where edge cases emerge during testing, improve process documentation: what was 
 
 When several test modules need the same setup (a role, a theme row, an entity), define the fixture **once** in `tests/conftest.py` and request it per module. Duplicating a fixture across files trips the CI pylint-similarities check (R0801; run `uv run pylint --disable=all --enable=similarities src/ tests/`) — hit 2026-09-06 with three copies of `make_theme` in the #70 test files (#280).
 
+> **Request contract testing**: a test must send parameters through the same channel the real browser uses. Read the template form action: `url_for(endpoint, param=X)` means the param is in the URL query string; a hidden `<input name="param">` means it's in the POST body. A test that sends via `data=` when the template uses `url_for(endpoint, param=X)` tests a different code path and will never catch handler-vs-template mismatches. See `.skills/flask-test-patterns/README.md` §Request contract for the full pattern.
+
 ## Coverage Targets
 
 | Scope | Target | Note |

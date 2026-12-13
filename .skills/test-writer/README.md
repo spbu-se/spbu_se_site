@@ -91,6 +91,16 @@ def test_with_logged_in_user(self, seeded_client):
     assert resp.status_code == 200
 ```
 
+**Request contract verification:**
+
+Before writing a POST test, read the template form action:
+
+- `url_for(endpoint, param=X)` → param in query string → test with `query_string=`
+- hidden `<input name="param">` → param in form body → test with `data=`
+- `request.values` in handler → either works, but prefer `query_string=` when template puts param in URL
+
+A test that sends params via `data=` when the template puts them in the URL tests a different code path than the real browser. This hides production bugs.
+
 ### Known Test Quirks
 
 - `init_db()` must not be called twice without `db.session.remove()` in between

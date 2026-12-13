@@ -32,6 +32,7 @@ Covers: branching, merge strategy, commit discipline, rebase policy, signoff pol
 - **Branch from `upstream/current`** — always. `hotfix/` branches from `current` too, but merges via the direct lane (\[[#Hotfix--current-direct-lane]\]) instead of a PR.
 - **Dirty tree guard** — before `git checkout -b`, commit or stash all working tree changes. Uncommitted edits silently leak into the wrong commits.
 - **Stash triage before every commit/push** — `git stash list`. If any stash contains intended work (not a temporary build-time cleanup), pop it and commit. A stash with real changes is invisible, unlinked from any branch, and gets consumed by the first subagent that runs `stash pop`. Stashing for a clean working directory is fine — the triage ensures the stash doesn't become lost work.
+- **One concern per commit**: a commit addresses exactly one root cause. Same root cause + same file + same fix pattern → one commit. Different root causes (different bugs, different patterns) → different commits. Pre-analysis findings that share a root cause with the reported issue can be grouped; findings with independent root causes are separate commits. A commit message must include `(#N)` for the primary issue it resolves, and `Closes #N` in the PR body.
 - **Auto-branch naming** — in unattended mode: `git checkout -b staging-auto-<UTC-timestamp> origin/current`.
 
 ### Legacy staging
