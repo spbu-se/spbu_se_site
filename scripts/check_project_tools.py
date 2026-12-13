@@ -20,7 +20,6 @@ Exit code: 0 = all present, 1 = one or more missing (still OK to proceed).
 from __future__ import annotations
 
 import json
-import os
 import shutil
 import subprocess
 import sys
@@ -51,11 +50,12 @@ def check_binary(name: str, hint: str) -> bool:
 def check_npx_package(pkg: str, hint: str) -> bool:
     """Check if an npx-available package resolves (does not install it)."""
     try:
-        result = subprocess.run(
-            ["npx", "--yes", "--no-install", pkg, "--version"],
+        result = subprocess.run(  # noqa: S603  - npx via PATH, known tool
+            ["npx", "--yes", "--no-install", pkg, "--version"],  # noqa: S607
             capture_output=True,
             text=True,
             timeout=15,
+            check=False,
         )
         if result.returncode == 0:
             ok(pkg, result.stdout.strip()[:60])
@@ -91,15 +91,18 @@ def main() -> int:
     if pw_ok:
         # Check if browsers are cached (playwright installs them to ~/.cache/ms-playwright)
         browsers = subprocess.run(
-            ["npx", "playwright", "install", "--dry-run"],
+            ["npx", "playwright", "install", "--dry-run"],  # noqa: S607
             capture_output=True,
             text=True,
             timeout=30,
+            check=False,
         )
         if "already installed" in browsers.stdout.lower():
             ok("playwright browsers", "cached locally")
         else:
-            print("      ⚠  Playwright browsers not cached — will install on first `navigate` call.")
+            print(
+                "      ⚠  Playwright browsers not cached — will install on first `navigate` call."
+            )
 
     # 4. mcp-server-markdown MCP
     print("\n[MCP] mcp-server-markdown (semantic doc access)")
