@@ -88,6 +88,17 @@
                   </div>
                 </div>
               </a>
+              {% if current_user.is_authenticated and current_user.role >= 5 %}
+                <a href="/admin/"
+                   class="list-group-item list-group-item-action"
+                   role="button">
+                  <div class="d-flex">
+                    <div class="ml-3">
+                      <small class="text-sm">Администрирование</small>
+                    </div>
+                  </div>
+                </a>
+              {% endif %}
               <a href="{{ url_for('logout') }}"
                  class="list-group-item list-group-item-action"
                  role="button">
