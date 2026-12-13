@@ -246,6 +246,9 @@ class _ActiveStaffSupervisorMixin(CrudView):
 class SeAdminModelViewDiplomaThemes(_ActiveStaffSupervisorMixin, RestrictedCrudView):
     archive_enabled = True
     bulk_archive_enabled = True
+    column_list = ("title", "status", "author", "company", "levels", "supervisor", "consultant")
+    search_fields = ("title", "description", "requirements")
+    link_column = "title"
     form_exclude_columns = ("prev_status",)
     form_multi_select_relationships = ("levels",)
     list_filter_columns = ("status",)

@@ -85,6 +85,21 @@ class TestAdminDeep:
         resp = seeded_client.get(path)
         assert resp.status_code in (301, 302, 401, 403)
 
+    def test_diplomathemes_search_works(self, admin_client):
+        """Search on admin diplomathemes list returns 200 and shows matching results."""
+        resp = admin_client.get("/admin/diplomathemes/?search=Test")
+        assert resp.status_code == 200
+        html = resp.get_data(as_text=True)
+        assert "Test" in html
+
+    def test_diplomathemes_action_dropdown_present(self, admin_client):
+        """Action dropdown with 'Действия' button renders on diplomathemes list."""
+        resp = admin_client.get("/admin/diplomathemes/")
+        assert resp.status_code == 200
+        html = resp.get_data(as_text=True)
+        assert "Действия" in html
+        assert 'class="dropdown' in html or "dropdown-toggle" in html
+
 
 class TestAdminReviewStatusChangeNotifications:
     """Regression: status-change mails must fire on edit (populate before on_model_change)."""
