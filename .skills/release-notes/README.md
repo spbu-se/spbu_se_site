@@ -31,6 +31,9 @@ table, major changes, contributors, and a compare link.
    `gh release list --repo spbu-se/spbu_se_site --limit 10 --json tagName --jq '.[].tagName'`
    (or `git tag --list 'v*' --sort=-version:refname`), filtering out the
    current tag.
+   **IMPERATIVE**: do NOT hardcode or assume the previous release tag — always
+   query it from `gh release list`. Hardcoding the wrong tag produces an
+   incorrect PR list, wrong compare link, and wrong dependency context.
 1. Collect merged pull requests since the previous release:
    `gh pr list --repo spbu-se/spbu_se_site --state merged --base current --limit 100 --json number,title,mergedAt,author`
    Filter to PRs merged after the previous release. Keep newest-first order.

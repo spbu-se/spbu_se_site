@@ -39,7 +39,7 @@ Covers: release-time drift items (dates, counts, hardcoded values), verification
 | B7 | `src/flask_se_bachelor.py` | Admission-cycle year + PDF URLs match the current campaign (data, not code) |
 | B8 | `robots.txt` + `llms.txt` | `robots.txt` still points at `Sitemap.xml`; `llms.txt` links resolve; private paths still disallowed |
 | B9 | `.tmp/` hygiene | No release-note draft or scratch leaked to the repo root (all under `.tmp/`, gitignored) |
-| B10 | Release-notes draft | **LOAD `.skills/release-notes` NOW.** Run the PROMPT with the PR list. Write ONLY to `.tmp/release-notes.md`. Do NOT write notes by hand. Do NOT use `gh release create` — CI creates the draft on tag push. Append the result to the release draft URL. |
+| B10 | Release-notes draft | **LOAD `.skills/release-notes` NOW.** Run the PROMPT with the PR list. Write ONLY to `.tmp/release-notes.md`. Do NOT write notes by hand. Do NOT use `gh release create` — CI creates the draft on tag push. Append the result to the release draft URL. **Verify the previous release tag**: run `gh release list --repo spbu-se/spbu_se_site --limit 5 --json tagName,isDraft | jq -r '.[] | select(.isDraft==false) | .tagName | first'` — the compare link in the notes must use this tag, not a guessed one. |
 | B11 | Tag discipline | Tag is signed (`git tag -s vYYYY.MM.DD`, GPG or SSH; verified by GitHub API), pushed only to `upstream`, at `current`; pushing the tag alone does **not** deploy — prod deploys only after the release is **published** (see `[[GIT_FLOW.md#Versioning]]`) |
 | B12 | CI on `current` | `gh run list --branch current --limit 1 --json conclusion` green before tagging |
 | B13 | Full test suite | `uv run pytest --tb=no -q` green; record result for A2 |
