@@ -48,7 +48,7 @@ def main() -> int:
     # 4. Check gpg.format
     gpg_fmt = _run("git", "config", "--global", "gpg.format")
     fmt = gpg_fmt.stdout.strip() if gpg_fmt.returncode == 0 else "gpg"
-    if fmt != "gpg":
+    if fmt not in ("gpg", "openpgp"):
         errors.append(f"gpg.format is '{fmt}', not 'gpg' — tag may not verify on GitHub")
         errors.append("  Fix: git config --global gpg.format gpg")
 
@@ -71,12 +71,13 @@ def main() -> int:
             import re  # noqa: PLC0415  - lazy import in conditional branch
 
             uid_emails = re.findall(
-                r"uid[^:]*:[^:]*:[^:]*:[^:]*:[^:]*:[^:]*:[^:]*:[^:]*:[^:]*:([^:]+@[^:]+)",
+                r"uid[^:]*:[^:]*:[^:]*:[^:]*:[^:]*:[^:]*:[^:]*:[^:]*:([^:]+@[^:]+)",
                 key_list.stdout,
             )
-            if uid_emails and git_email not in uid_emails:
+            uid_emails_clean = [e.strip("<>") for e in uid_emails]
+            if uid_emails_clean and git_email not in uid_emails_clean:
                 errors.append(f"git user.email ({git_email}) does not match any GPG key email")
-                errors.append(f"  Key emails: {', '.join(uid_emails[:5])}")
+                errors.append(f"  Key emails: {', '.join(uid_emails_clean[:5])}")
                 errors.append("  Fix: git config user.email <email-on-key>")
 
     if errors:
