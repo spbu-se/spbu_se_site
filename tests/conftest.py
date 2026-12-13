@@ -261,10 +261,15 @@ def practice_thesis(logged_client):
 def _setup_current_thesis_with_report():
     from se_models import CurrentThesis, ThesisReport, ThesisTask, db
 
-    ct = CurrentThesis(author_id=1, worktype_id=1, area_id=1)
+    ct = CurrentThesis.query.first()
+    if ct is None:
+        ct = CurrentThesis(author_id=1, worktype_id=1, area_id=1)
+        db.session.add(ct)
     ct.title = "Test Practice Thesis"
+    ct.author_id = 1
     ct.supervisor_id = 1
-    db.session.add(ct)
+    ct.worktype_id = 1
+    ct.area_id = 1
     db.session.flush()
 
     task = ThesisTask(task_text="Test task", current_thesis_id=ct.id)

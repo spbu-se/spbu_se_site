@@ -3110,7 +3110,25 @@ def init_db() -> None:
         db.session.add(t)
         db.session.commit()
 
-    apply_seed(db, Users, Staff, generate_password_hash)
+    apply_seed(
+        db,
+        Users,
+        Staff,
+        generate_password_hash,
+        models={
+            "areas_of_study": AreasOfStudy,
+            "worktype": Worktype,
+            "themes_level": ThemesLevel,
+            "courses": Courses,
+            "post_type": PostType,
+            "company": Company,
+            "posts": Posts,
+            "summer_school": SummerSchool,
+            "thesis": Thesis,
+            "current_thesis": CurrentThesis,
+            "diploma_themes": DiplomaThemes,
+        },
+    )
 
     # Create FTS5 virtual table for Thesis full-text search
     db.session.execute(db.text("DROP TABLE IF EXISTS thesis_fts"))

@@ -39,9 +39,9 @@ class TestSitemapIndex:
         assert "sitemap-theses-2021.xml" in body
 
     def test_index_excludes_temporary_theses_year(self, seeded_client):
-        _seed_thesis(seeded_client, 2024, temporary=True)
+        _seed_thesis(seeded_client, 2023, temporary=True)
         body = seeded_client.get("/sitemap.xml").get_data(as_text=True)
-        assert "sitemap-theses-2024.xml" not in body
+        assert "sitemap-theses-2023.xml" not in body
 
 
 class TestSitemapStatic:
