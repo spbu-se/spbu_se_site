@@ -360,3 +360,11 @@ Before shipping any notification/flash/feedback change, verify each item and fix
 
 Rationale and the canonical pattern: `[[SEO_A11Y_ROADMAP.md#UX-feedback-pattern]]`. Render flashes only
 through the shared partial — do not hand-roll per-template alert markup.
+
+## Subagent discipline
+
+### Task boundary
+
+A spawned worker owns the files in its scope and nothing else. It must not leak state across the orchestration boundary — no stashes left behind, no branches switched, no dirty files outside its assigned scope. If a subagent stashes to get a clean state, it pops before completing. If it needs a different branch, it communicates the need to the orchestrator rather than switching itself.
+
+Before the orchestrator marks a task complete, it verifies the subagent left no residual state: `git stash list` is empty, `git status --short` shows only the subagent's intended files.

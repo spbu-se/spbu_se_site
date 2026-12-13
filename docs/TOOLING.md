@@ -37,6 +37,8 @@ The reverse trap hit on 2026-09-06 (#280): reusing a **stock Bootstrap class tha
 
 Because both PRs touch the same single-line minified file, run `npm run build` **after** rebasing onto the merged base, never before — otherwise the squash-merge conflicts on that one line.
 
+> **Build-from-clean rule**: `npm run build` (or any artifact-generating command) must run with a clean working directory — stash unrelated changes, build, then pop. A dirty tree produces outputs based on uncommitted source, which either omits new classes (purgecss) or includes debug artifacts.
+
 ### First pre-commit run
 
 `uv run pre-commit run --all-files` downloads environments on first run (2-3 min). Pre-warm with:

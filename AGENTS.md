@@ -20,6 +20,10 @@ CLAUDE.md defers to this file. This file defers to `docs/`.
 
 - **Plan-first** — before any work in a task run, update the session plan state: todo list + `.unfinished.plan.md` (date/time, focus, branch, base hash, dirty files, done/remaining, key decisions). **Refresh after every commit, after every test/gate run, and before every push/PR/merge milestone**; complete at the end. Mechanics + rationale: `docs/DEVELOPMENT_PROCESS.md` §0.7. (If using OMO, the `.omo/` boulder system replaces `.unfinished.plan.md` — see `docs/TOOLING.md` §OMO.)
 
+- **Never lose local changes** — uncommitted changes found at any point: discuss with user, or commit to a branch. Stashing is for temporary cleanups only — a stashed change you intend to keep is lost work waiting to happen.
+
+- **Plan-task doc references** — every todo in a work plan that enforces a project discipline rule (stash triage, build-from-clean, subagent isolation, merge discipline, etc.) must include a direct `Read more in <doc> §<section>` reference. A subagent executes the rule only when it can read it from the source — the reference is its proof of conformance. A plan todo without a doc reference for a discipline requirement is incomplete. Read more in `docs/DEVELOPMENT_PROCESS.md` §Plan-state discipline.
+
 - `git fetch --prune origin` then `git fetch --prune upstream` — two remotes (`origin` = fork, `upstream` = canonical). The single-command form `git fetch --prune origin upstream` fails with "couldn't find remote ref upstream"
 
 - Create a branch BEFORE any work: `git checkout -b <prefix>/<short-desc> upstream/current`
@@ -29,6 +33,8 @@ CLAUDE.md defers to this file. This file defers to `docs/`.
 - Verify current branch is NOT `current`: `git branch --show-current`
 
 - Check `upstream/current` CI — `gh run list --repo spbu-se/spbu_se_site --branch current --limit 1 --json conclusion` — if red, stop and fix first
+
+- **Stash triage before every commit/push** — `git stash list`. If any stash contains intended work (not a temporary build-time cleanup), pop it and commit. A stash with real changes is invisible, unlinked from any branch, and gets consumed by the first subagent that runs `stash pop`. Stashing for a clean working directory is fine — the triage ensures the stash doesn't become lost work. Read more in `docs/GIT_FLOW.md` §Branching → Rules.
 
 - **Pre-tag gate** — before `git tag -s v*`, verify:
 

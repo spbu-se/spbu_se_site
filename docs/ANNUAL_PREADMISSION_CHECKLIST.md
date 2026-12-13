@@ -1,5 +1,9 @@
 # Annual pre-admission checklist
 
+<!-- encoding: utf-8 -->
+
+Covers: annual pre-admission checklist items, verification steps, and update schedule. Does not cover: general development process — see `docs/DEVELOPMENT_PROCESS.md`, repo review — see `docs/REPO_REVIEW.md`.
+
 Every year, **before the admission campaign starts** (typically May–June), the
 following must be verified and updated. The repo-review skill should trigger
 this checklist.

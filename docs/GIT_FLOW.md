@@ -31,6 +31,7 @@ Covers: branching, merge strategy, commit discipline, rebase policy, signoff pol
 
 - **Branch from `upstream/current`** — always. `hotfix/` branches from `current` too, but merges via the direct lane (\[[#Hotfix--current-direct-lane]\]) instead of a PR.
 - **Dirty tree guard** — before `git checkout -b`, commit or stash all working tree changes. Uncommitted edits silently leak into the wrong commits.
+- **Stash triage before every commit/push** — `git stash list`. If any stash contains intended work (not a temporary build-time cleanup), pop it and commit. A stash with real changes is invisible, unlinked from any branch, and gets consumed by the first subagent that runs `stash pop`. Stashing for a clean working directory is fine — the triage ensures the stash doesn't become lost work.
 - **Auto-branch naming** — in unattended mode: `git checkout -b staging-auto-<UTC-timestamp> origin/current`.
 
 ### Legacy staging
