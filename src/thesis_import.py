@@ -180,7 +180,7 @@ def validate(record: ThesisRecord) -> list[str]:
         if value is not None and (not isinstance(value, str) or not value.strip()):
             errors.append(f"{fld} must be a non-empty string or None")
 
-    if record.reviewer_id is not None and Staff.query.get(record.reviewer_id) is None:
+    if record.reviewer_id is not None and db.session.get(Staff, record.reviewer_id) is None:
         errors.append(f"reviewer_id {record.reviewer_id} does not exist")
 
     return errors

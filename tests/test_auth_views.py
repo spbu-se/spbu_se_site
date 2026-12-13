@@ -342,7 +342,7 @@ class TestUserDelete:
         assert resp.status_code == 404
 
     def test_delete_anonymizes_account(self, logged_client):
-        from se_models import Users
+        from se_models import Users, db
 
         user = Users.query.filter_by(email="a.terekhov@spbu.ru").first()
         user_id = user.id
@@ -351,7 +351,7 @@ class TestUserDelete:
         resp = logged_client.post("/profile/delete")
         assert resp.status_code == 302
 
-        deleted = Users.query.get(user_id)
+        deleted = db.session.get(Users, user_id)
         assert deleted is not None
         assert deleted.deleted is True
         assert deleted.email is None

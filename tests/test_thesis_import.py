@@ -2,7 +2,7 @@
 import pytest
 
 import thesis_import
-from se_models import Thesis
+from se_models import Thesis, db
 from thesis_import import (
     DuplicateThesisError,
     ImportSummary,
@@ -112,7 +112,7 @@ class TestImportThesis:
     def test_imports_and_returns_thesis(self, seeded_client):
         thesis = import_thesis(_record())
         assert thesis.id is not None
-        assert Thesis.query.get(thesis.id) is not None
+        assert db.session.get(Thesis, thesis.id) is not None
         assert thesis.supervisor_id is not None
         assert thesis.type_id is not None
         assert thesis.course_id is not None
