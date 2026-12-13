@@ -24,14 +24,11 @@
   // ── Project-level language servers ──────────────────────────────────────────
 
   "lsp": {
+    // ty — built-in OpenCode LSP (Python), no install needed
+    "ty":               { "command": ["uvx", "ty", "server"],           "extensions": [".py", ".pyi"] },
     // marksman — navigate 153+ cross-linked docs, go-to-definition,
     // find-references, diagnostics for wiki-style [[links]]
-    "marksman": {
-      "enabled": true
-    },
-    // ty — built-in OpenCode LSP (Python), no install needed
-    "ty": {
-      "enabled": true
-    }
+    "marksman":         { "command": ["marksman"],                        "extensions": [".md"] },
+    "pyright":          { "disabled": true }               // replaced by ty
   }
 }
