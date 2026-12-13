@@ -18,7 +18,7 @@ CLAUDE.md defers to this file. This file defers to `docs/`.
 
 ## Pre-flight checklist
 
-- **Plan-first** — before any work in a task run, update the session plan state: todo list + `.unfinished.plan.md` (date/time, focus, branch, base hash, dirty files, done/remaining, key decisions). **Refresh after every commit, after every test/gate run, and before every push/PR/merge milestone**; complete at the end. Mechanics + rationale: `docs/DEVELOPMENT_PROCESS.md` §0.7. (If using OMO, the `.omo/` boulder system replaces `.unfinished.plan.md` — see `docs/TOOLING.md` §OMO.)
+- **Plan-first** — before any work in a task run, update the session plan state: todo list + `.unfinished.plan.md` (date/time, focus, branch, base hash, dirty files, done/remaining, key decisions). **Refresh after every commit, after every test/gate run, and before every push/PR/merge milestone**; complete at the end. Mechanics + rationale: `docs/DEVELOPMENT_PROCESS.md` §0.7. (If using OMO, the `.omo/` boulder system replaces `.unfinished.plan.md` — see `docs/TOOLING.md` §OMO.) The planning agent must identify every `.skills/<name>/` matching each todo, reference it in the todo, and define the completion gate. The executor never decides what to load or what counts as done — the plan does.
 
 - **Never lose local changes** — uncommitted changes found at any point: discuss with user, or commit to a branch. Stashing is for temporary cleanups only — a stashed change you intend to keep is lost work waiting to happen.
 
@@ -35,6 +35,8 @@ CLAUDE.md defers to this file. This file defers to `docs/`.
 - Check `upstream/current` CI — `gh run list --repo spbu-se/spbu_se_site --branch current --limit 1 --json conclusion` — if red, stop and fix first
 
 - **Stash triage before every commit/push** — `git stash list`. If any stash contains intended work (not a temporary build-time cleanup), pop it and commit. A stash with real changes is invisible, unlinked from any branch, and gets consumed by the first subagent that runs `stash pop`. Stashing for a clean working directory is fine — the triage ensures the stash doesn't become lost work. Read more in `docs/GIT_FLOW.md` §Branching → Rules.
+
+- **Load the matching skill before every task** — before starting any task, check `.skills/<name>/` for a matching skill README. If one exists, load it — the skill's rules override your defaults. Skipping this is a process violation.
 
 - **Pre-tag gate** — before `git tag -s v*`, verify:
 
