@@ -28,23 +28,23 @@ class TestNewsSubmit:
 
 class TestNewsVote:
     def test_news_vote_own_post(self, logged_client):
-        resp = logged_client.post("/news/post_vote", data={"post_id": 1, "action_vote": 1})
+        resp = logged_client.post("/news/post_vote", query_string={"post_id": 1, "action_vote": 1})
         assert resp.status_code in (200, 302)
 
     def test_news_vote_new_downvote(self, logged_client):
-        resp = logged_client.post("/news/post_vote", data={"post_id": 2, "action_vote": 0})
+        resp = logged_client.post("/news/post_vote", query_string={"post_id": 2, "action_vote": 0})
         assert resp.status_code in (200, 302)
 
     def test_news_vote_change_vote(self, logged_client):
-        resp = logged_client.post("/news/post_vote", data={"post_id": 2, "action_vote": 1})
+        resp = logged_client.post("/news/post_vote", query_string={"post_id": 2, "action_vote": 1})
         assert resp.status_code in (200, 302)
-        resp = logged_client.post("/news/post_vote", data={"post_id": 2, "action_vote": 0})
+        resp = logged_client.post("/news/post_vote", query_string={"post_id": 2, "action_vote": 0})
         assert resp.status_code in (200, 302)
 
     def test_news_vote_already_voted(self, logged_client):
-        resp = logged_client.post("/news/post_vote", data={"post_id": 2, "action_vote": 1})
+        resp = logged_client.post("/news/post_vote", query_string={"post_id": 2, "action_vote": 1})
         assert resp.status_code in (200, 302)
-        resp = logged_client.post("/news/post_vote", data={"post_id": 2, "action_vote": 1})
+        resp = logged_client.post("/news/post_vote", query_string={"post_id": 2, "action_vote": 1})
         assert resp.status_code in (200, 302)
 
     @pytest.mark.parametrize(
@@ -57,7 +57,7 @@ class TestNewsVote:
     def test_news_vote_rejects_bad_referrer(self, logged_client, referer, forbidden):
         resp = logged_client.post(
             "/news/post_vote",
-            data={"post_id": 1, "action_vote": 1},
+            query_string={"post_id": 1, "action_vote": 1},
             headers={"Referer": referer},
         )
         assert resp.status_code in (200, 302)
