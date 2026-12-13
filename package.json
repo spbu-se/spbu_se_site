@@ -8,7 +8,7 @@
   },
   "devDependencies": {
     "esbuild": "^0.28.1",
-    "purgecss": "^8.0.0",
+    "purgecss": "^9.0.0",
     "terser": "^5.36.0"
   }
 }
