@@ -165,7 +165,7 @@ class CrudView:
         current = getattr(obj, col_key, None) if obj is not None else None
         ids = {pair[0] for pair in labels}
         if current is not None and current not in ids:
-            current_row = target.query.get(current)
+            current_row = db.session.get(target, current)
             label = (
                 self._fk_row_label(current_row)
                 if current_row is not None

@@ -84,8 +84,8 @@ CHECKS: list[tuple[str, list[str]]] = [
 
 def warn_hardcoded_section_refs() -> None:
     """Warning-only: hardcoded §N refs in docs/ (too many existing to fail)."""
-    import re
-    from pathlib import Path
+    import re  # noqa: PLC0415  - lazy import in rarely-called warn function
+    from pathlib import Path  # noqa: PLC0415
 
     pattern = re.compile(r"§\d+(\.\d+)?")
     hits: list[str] = []

@@ -41,7 +41,10 @@
             </div>
             <div class="form-group">
               <h6 class="mb-0">
-                Описание (для форматирования используется <a href="https://www.markdownguide.org/basic-syntax/" target="_blank"><i class="fab fa-markdown"></i></a> <a href="#" data-toggle="popover" data-content="**жирный**, *курсив*, `код`, - список, [текст](ссылка)" title="Markdown подсказка"><sup><i class="fas fa-question-circle text-primary"></i></sup></a>)
+                Описание (для форматирования используется <a href="https://www.markdownguide.org/basic-syntax/" target="_blank"><i class="fab fa-markdown"></i></a> <a href="#"
+    data-toggle="popover"
+    data-content="**жирный**, *курсив*, `код`, - список, [текст](ссылка)"
+    title="Markdown подсказка"><sup><i class="fas fa-question-circle text-primary"></i></sup></a>)
               </h6>
               {{ form.description(class_="form-control", placeholder=form.description.description, data_toggle="autosize", rows="9") }}
               <script nonce="{{ csp_nonce() }}">

@@ -9,7 +9,7 @@ import re
 from os.path import splitext
 from urllib.parse import urlparse
 
-import fitz
+import pymupdf
 from flask import jsonify, redirect, render_template, request, url_for
 from flask_login import current_user
 from flask_sqlalchemy.pagination import Pagination
@@ -337,7 +337,7 @@ def get_text(filename):
     """Extract text from a PDF. Returns "" on parse failure to avoid 500s
     and orphaned temp files (decompression bombs / malformed uploads)."""
     try:
-        doc = fitz.open(filename)
+        doc = pymupdf.open(filename)
     except Exception:
         return ""
 
@@ -442,9 +442,8 @@ def post_theses():
 
     if secret_key != SECRET_KEY_THESIS:
         logging.getLogger("flask_se.theses").warning(
-            "post_theses invalid secret key ip=%s key_prefix=%s",
+            "post_theses invalid secret key ip=%s",
             request.remote_addr or "unknown",
-            (secret_key or "")[:4],
         )
         return jsonify(status=error_status, string="Invalid secret key: " + str(secret_key))
 

@@ -26,7 +26,7 @@ def _git_staged_changed_md() -> list[str]:
     """Return staged/changed .md files within scope."""
     try:
         raw = subprocess.check_output(
-            ["git", "diff", "--cached", "--name-only", "--diff-filter=AM"],
+            ["git", "diff", "--cached", "--name-only", "--diff-filter=AM"],  # noqa: S607  - git via PATH, known tool
             text=True,
         )
     except subprocess.CalledProcessError:
@@ -35,7 +35,8 @@ def _git_staged_changed_md() -> list[str]:
     # Also include unstaged tracked .md files in scope
     try:
         raw2 = subprocess.check_output(
-            ["git", "diff", "--name-only", "--diff-filter=AM"], text=True
+            ["git", "diff", "--name-only", "--diff-filter=AM"],  # noqa: S607  - git via PATH, known tool
+            text=True,
         )
     except subprocess.CalledProcessError:
         raw2 = ""
@@ -45,8 +46,7 @@ def _git_staged_changed_md() -> list[str]:
         {
             f
             for f in files
-            if f.endswith(".md")
-            and any(f.startswith(prefix) for prefix in SCOPE_GLOB)
+            if f.endswith(".md") and any(f.startswith(prefix) for prefix in SCOPE_GLOB)
         }
     )
 
@@ -63,9 +63,7 @@ def main() -> int:
                 for lineno, line in enumerate(fh, 1):
                     for pattern, label in PERSON_PATTERNS:
                         if re.search(pattern, line):
-                            errors.append(
-                                f"{path}:{lineno}: {label}: {line.strip()[:80]}"
-                            )
+                            errors.append(f"{path}:{lineno}: {label}: {line.strip()[:80]}")
         except FileNotFoundError:
             continue
 

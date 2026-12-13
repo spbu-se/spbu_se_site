@@ -27,22 +27,26 @@
 ## Proposed improvements
 
 ### Layer 1 — Pre-flight checklist (AGENTS.md)
+
 - [ ] Add "Verify gpg.format is GPG" step before tagging (already done in PR #329)
 - [ ] Add "Verify staging deploy after CD" step (already done in PR #330)
 - [ ] Add "Read docs/TOOLING.md §Staging URL before inspecting staging" step
 - [ ] Add "Check if file is LFS-tracked before editing" step
 
 ### Layer 2 — Automated gates
+
 - [ ] Pre-tag CI check: verify tag signing format is GPG (not SSH, not lightweight) — `git config --get gpg.format` must be `gpg` or unset
 - [ ] Post-deploy CI check: polling loop for /staging/ health (added in PR #330)
 - [ ] Pre-commit LFS guardrail: `git lfs ls-files` on staged files, warn if modifying LFS-tracked content
 - [ ] Pre-push branch-name check: reject commits with `git branch --show-current = current`
 
 ### Layer 3 — Docs updates
+
 - [ ] AGENTS.md pre-flight: reorder critical checks to top (branch verification, retro, pre-push gate)
 - [ ] DEVELOPMENT_PROCESS.md: add "verify signing format" to release process
 - [ ] RELEASE_CHECKLIST.md: B11 already fixed to accept GPG or SSH; add "verify tag SHA matches upstream/current HEAD"
 
 ### Scripts
+
 - [ ] `scripts/pre-tag-check.sh`: verifies gpg.format, signingkey, checklist completion, tag position
 - [ ] `scripts/verify-deploy.sh`: curl polling loop against /staging/ (mirror of the CD workflow step)

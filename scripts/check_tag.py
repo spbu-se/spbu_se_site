@@ -12,7 +12,7 @@ import sys
 
 
 def _run(cmd: str, *args: str) -> subprocess.CompletedProcess:
-    return subprocess.run([cmd, *args], capture_output=True, text=True, check=False)
+    return subprocess.run([cmd, *args], capture_output=True, text=True, check=False)  # noqa: S603  - cmd is always a known git subcommand
 
 
 def main() -> int:
@@ -65,17 +65,17 @@ def main() -> int:
         email2 = _run("git", "config", "--global", "user.email")
         git_email = email2.stdout.strip() if email2.returncode == 0 else ""
     if git_email:
-        key_list = _run(
-            "gpg", "--list-keys", "--with-colons", "--keyid-format=long"
-        )
+        key_list = _run("gpg", "--list-keys", "--with-colons", "--keyid-format=long")
         if key_list.returncode == 0:
             # Check if any UID matches git_email
-            import re
-            uid_emails = re.findall(r"uid[^:]*:[^:]*:[^:]*:[^:]*:[^:]*:[^:]*:[^:]*:[^:]*:[^:]*:([^:]+@[^:]+)", key_list.stdout)
+            import re  # noqa: PLC0415  - lazy import in conditional branch
+
+            uid_emails = re.findall(
+                r"uid[^:]*:[^:]*:[^:]*:[^:]*:[^:]*:[^:]*:[^:]*:[^:]*:[^:]*:([^:]+@[^:]+)",
+                key_list.stdout,
+            )
             if uid_emails and git_email not in uid_emails:
-                errors.append(
-                    f"git user.email ({git_email}) does not match any GPG key email"
-                )
+                errors.append(f"git user.email ({git_email}) does not match any GPG key email")
                 errors.append(f"  Key emails: {', '.join(uid_emails[:5])}")
                 errors.append("  Fix: git config user.email <email-on-key>")
 
