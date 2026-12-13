@@ -76,7 +76,17 @@
               {% if col in choices %}
                 {{ label }}
               {% else %}
-                <a href="?sort={{ col }}&desc={{ 0 if sort == col and not desc else 1 }}{% if filter_qs %}&{{ filter_qs }}{% endif %}">{{ label }}</a>
+                <a href="?sort={{ col }}&desc={{ 1 if sort == col and not desc else 0 }}{% if filter_qs %}&{{ filter_qs }}{% endif %}"
+                   class="text-nowrap">
+                  {{ label }}
+                  {% if sort == col %}
+                    {% if desc %}
+                      <i class="fas fa-chevron-down small"></i>
+                    {% else %}
+                      <i class="fas fa-chevron-up small"></i>
+                    {% endif %}
+                  {% endif %}
+                </a>
               {% endif %}
             </th>
           {% endfor %}
