@@ -17,12 +17,12 @@
               action="{{ url_for(endpoint + '.bulk_reopen_view') }}"
               style="display:inline">
           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-          <button type="submit" class="btn btn-sm btn-outline-secondary">Вернуть всё из архива</button>
+          <button type="submit" class="btn btn-sm btn-secondary">Вернуть всё из архива</button>
         </form>
       {% endif %}
       {% if can_export %}
         <a href="{{ url_for(endpoint + '.export', export_type='csv') }}"
-           class="btn btn-outline-secondary btn-sm">Export CSV</a>
+           class="btn btn-secondary btn-sm">Export CSV</a>
       {% endif %}
       {% if can_create %}
         <a href="{{ url_for(endpoint + '.create_view') }}"
@@ -55,7 +55,7 @@
         </div>
       {% endfor %}
       <div class="col-auto">
-        <button type="submit" class="btn btn-outline-secondary btn-sm">Фильтр</button>
+        <button type="submit" class="btn btn-secondary btn-sm">Фильтр</button>
         {% if filter_qs %}
           <a href="{{ url_for(endpoint + '.index_view') }}"
              class="btn btn-outline-danger btn-sm">Сброс</a>
@@ -167,9 +167,7 @@
                         style="display:inline">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                     <input type="hidden" name="id" value="{{ item | attr(pk) }}">
-                    <button type="submit"
-                            class="btn btn-sm btn-outline-secondary"
-                            title="В архив">
+                    <button type="submit" class="btn btn-sm btn-secondary" title="В архив">
                       <i class="fas fa-archive"></i>
                     </button>
                   </form>
