@@ -165,3 +165,13 @@ def test_filter_sanitizes_before_marking_safe(self, app_ctx):
 ```
 
 Template-policy guardrail (scan for bare `|safe` without the sanitizing filter) belongs in the project's `tests/test_app.py` — see `.skills/test-writer/README.md`.
+
+### Request contract: `data=` vs `query_string=`
+
+A Flask POST handler reads parameters from either `request.form` (POST body) or `request.args` (URL query string). Which one depends on how the template form action sends them:
+
+- `<form action="{{ url_for('endpoint', param=X) }}">` → param goes into the **URL query string** → test must use `query_string={"param": X}`
+- `<form action="/endpoint"><input name="param" value="X">` → param goes into the **POST body** → test must use `data={"param": X}`
+- `<form action="{{ url_for('endpoint') }}"><input type="hidden" name="param" value="X">` → param goes into the **POST body** via hidden input → test must use `data={"param": X}`
+
+To determine the correct contract: read the template form action. If it uses `url_for(endpoint, param=X)`, the param is in the query string and the handler should read from `request.args`. If the param is in a hidden `<input>`, it's in the form body and the handler should read from `request.form`. A mismatch between template and handler is a production bug that tests with `data=` will never catch.

@@ -127,12 +127,12 @@ class TestDiplomasDeep:
         assert resp.status_code in (200, 302)
 
     def test_delete_theme_success(self, diploma_theme):
-        resp = diploma_theme.post("/diplomas/delete_theme.html", data={"theme_id": 1})
+        resp = diploma_theme.post("/diplomas/delete_theme.html", query_string={"theme_id": 1})
         assert resp.status_code in (200, 302)
 
     @pytest.mark.parametrize("endpoint", ["/diplomas/archive_theme", "/diplomas/unarchive_theme"])
     def test_archive_toggle(self, diploma_theme, endpoint):
-        resp = diploma_theme.post(endpoint, data={"theme_id": 1})
+        resp = diploma_theme.post(endpoint, query_string={"theme_id": 1})
         assert resp.status_code in (200, 302)
 
     def test_diplomas_index_with_nonexistent_supervisor(self, logged_client):
@@ -169,7 +169,9 @@ class TestDiplomasDeep:
 
         theme = _make_theme("Theme to Delete")
         theme_id = theme.id
-        resp = logged_client.post("/diplomas/delete_theme.html", data={"theme_id": theme_id})
+        resp = logged_client.post(
+            "/diplomas/delete_theme.html", query_string={"theme_id": theme_id}
+        )
         assert resp.status_code in (200, 302)
         assert DiplomaThemes.query.filter_by(id=theme_id).first() is None
 
@@ -223,7 +225,7 @@ class TestDiplomasDeep:
 
         theme = _make_theme("Theme", status=initial_status)
         theme_id = theme.id
-        resp = logged_client.post(endpoint, data={"theme_id": theme_id})
+        resp = logged_client.post(endpoint, query_string={"theme_id": theme_id})
         assert resp.status_code in (200, 302)
         updated = DiplomaThemes.query.filter_by(id=theme_id).first()
         assert updated.status == expected_status

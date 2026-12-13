@@ -19,13 +19,17 @@ class TestAuthorArchivePreservesStatus:
     def test_approved_theme_returns_to_catalog_on_unarchive(self, logged_client, make_theme):
         theme_id = make_theme(status=2)
         assert (
-            logged_client.post("/diplomas/archive_theme", data={"theme_id": theme_id}).status_code
+            logged_client.post(
+                "/diplomas/archive_theme", query_string={"theme_id": theme_id}
+            ).status_code
             == 302
         )
         theme = _get_theme(theme_id)
         assert theme.status == 3 and theme.prev_status == 2
         assert (
-            logged_client.post("/diplomas/unarchive_theme", data={"theme_id": theme_id}).status_code
+            logged_client.post(
+                "/diplomas/unarchive_theme", query_string={"theme_id": theme_id}
+            ).status_code
             == 302
         )
         theme = _get_theme(theme_id)
@@ -34,8 +38,8 @@ class TestAuthorArchivePreservesStatus:
 
     def test_unreviewed_theme_still_reenters_the_queue(self, logged_client, make_theme):
         theme_id = make_theme(status=0)
-        logged_client.post("/diplomas/archive_theme", data={"theme_id": theme_id})
-        logged_client.post("/diplomas/unarchive_theme", data={"theme_id": theme_id})
+        logged_client.post("/diplomas/archive_theme", query_string={"theme_id": theme_id})
+        logged_client.post("/diplomas/unarchive_theme", query_string={"theme_id": theme_id})
         theme = _get_theme(theme_id)
         assert theme.status == 0 and theme.prev_status is None
 

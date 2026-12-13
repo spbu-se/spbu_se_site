@@ -3257,6 +3257,20 @@ Branch `fix/admin-diplomathemes-table-scroll` — 1 commit (`039df15`). PR2 fix:
 
 **Changes analyzed**: 2 files (`src/templates/admin/list.html`, `src/static/assets/css/quick-website.min.css`), +75/-73 lines.
 
-**Gaps found**: None — planned fix, single scope, no efficiency issues. The `table-responsive` wrapper is a standard Bootstrap pattern; wrapping the entire `<table>` element rather than individual cells avoids layout fragmentation.
-
 **Pattern recurrence**: NO.
+
+### 2026-12-13 — Bug fixes: CSP #350, handler #349
+
+**Branches**: `fix/csp-simplemde-fontawesome`, `fix/handler-request-args`, `fix/docs-request-contract`
+
+**Changes**:
+
+- Added font-awesome CDN to CSP for SimpleMDE toolbar (#350) — CSP blocked maxcdn.bootstrapcdn.com, toolbar icons invisible
+- Fixed 3 handlers reading `theme_id` from `request.form` instead of `request.args` (#349) — template uses `url_for(endpoint, theme_id=X)` which puts param in query string, handler read from POST body. Same bug in `delete_theme`, `archive_theme`, `unarchive_theme`
+- Fixed 18 test lines using `data=` instead of `query_string=` — tests tested a different code path than the real browser
+- Added request-contract testing pattern to `flask-test-patterns` skill, `test-writer` skill, and `TESTING.md`
+- Added "one concern per commit" discipline rule to `GIT_FLOW.md`
+
+**Root cause**: Tests used `data=` (POST body) when template puts params in URL via `url_for(endpoint, param=X)`. Test passed, but real browser sent param to a different location. The handler was never exercised by the real UI.
+
+**Prevention**: New request-contract rule in docs: read the template form action to determine whether params go in query string or POST body, then use `query_string=` or `data=` accordingly.

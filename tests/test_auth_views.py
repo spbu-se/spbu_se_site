@@ -529,7 +529,7 @@ class TestNewsVote:
         ],
     )
     def test_news_vote(self, logged_client, data, code):
-        resp = logged_client.post("/news/post_vote", data=data)
+        resp = logged_client.post("/news/post_vote", query_string=data)
         assert resp.status_code in code
 
 
@@ -563,7 +563,7 @@ class TestNewsDeepBehavior:
         assert_ok(seeded_client, "/news/?page=1", code={200, 302, 404})
 
     def test_news_vote_own_post_blocked(self, logged_client):
-        resp = logged_client.post("/news/post_vote", data={"post_id": 2, "action_vote": 1})
+        resp = logged_client.post("/news/post_vote", query_string={"post_id": 2, "action_vote": 1})
         assert resp.status_code in (200, 302)
 
     def test_news_vote_get_missing_post_id(self, logged_client):
@@ -571,7 +571,7 @@ class TestNewsDeepBehavior:
         assert resp.status_code in (200, 302)
 
     def test_news_vote_get(self, logged_client):
-        resp = logged_client.post("/news/post_vote", data={"post_id": 1, "action_vote": 1})
+        resp = logged_client.post("/news/post_vote", query_string={"post_id": 1, "action_vote": 1})
         assert resp.status_code in (200, 302)
 
 
@@ -1032,7 +1032,9 @@ class TestSecurityCritical:
 
         app.config["WTF_CSRF_ENABLED"] = True
         try:
-            resp = seeded_client.post("/news/post_vote", data={"post_id": 1, "action_vote": 1})
+            resp = seeded_client.post(
+                "/news/post_vote", query_string={"post_id": 1, "action_vote": 1}
+            )
             assert resp.status_code in (400, 302, 200)
         finally:
             app.config["WTF_CSRF_ENABLED"] = False
