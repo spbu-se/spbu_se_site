@@ -95,21 +95,22 @@ def test_init_db_idempotent(seeded):
 @pytest.mark.parametrize(
     "model,count",
     [
-        (Users, 29 + len(se_seed_data.ROLE_ACCOUNTS) + len(se_seed_data.STAFF_ACCOUNTS)),
+        (Users, 29 + len(se_seed_data.ROLE_ACCOUNTS) + len(se_seed_data.STAFF_ACCOUNTS) + 2),
         (
             Staff,
             29
             + sum(
                 bool(account.get("staff"))
                 for account in se_seed_data.ROLE_ACCOUNTS + se_seed_data.STAFF_ACCOUNTS
-            ),
+            )
+            + 2,
         ),
-        (Worktype, 10),
-        (Courses, 7),
+        (Worktype, 12),
+        (Courses, 9),
         (Curriculum, 199),
-        (AreasOfStudy, 9),
-        (ThemesLevel, 4),
-        (DiplomaThemes, 3),
+        (AreasOfStudy, 11),
+        (ThemesLevel, 7),
+        (DiplomaThemes, 6),
     ],
 )
 def test_init_db_seed_counts(seeded, model, count):
