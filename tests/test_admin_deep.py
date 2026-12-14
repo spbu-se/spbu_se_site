@@ -93,12 +93,13 @@ class TestAdminDeep:
         assert "Test" in html
 
     def test_diplomathemes_action_dropdown_present(self, admin_client):
-        """Action dropdown with 'Действия' button renders on diplomathemes list."""
+        """Action icon buttons render on diplomathemes list."""
         resp = admin_client.get("/admin/diplomathemes/")
         assert resp.status_code == 200
         html = resp.get_data(as_text=True)
-        assert "Действия" in html
-        assert 'class="dropdown' in html or "dropdown-toggle" in html
+        assert "fa-eye" in html
+        assert "fa-pen" in html
+        assert "fa-trash" in html
 
 
 class TestAdminReviewStatusChangeNotifications:

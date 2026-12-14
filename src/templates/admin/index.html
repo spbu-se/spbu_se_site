@@ -4,73 +4,112 @@
     <div class="container">
       <div class="row">
         <div class="col-lg-12">
-          <h4>Автоматизация загрузки ВКР и учебных практик</h4>
+          <h4>Администрирование</h4>
+          <p class="lead mb-4">Управление разделами сайта</p>
         </div>
       </div>
       <div class="row">
-        <div class="col">
-          <ul>
-            <li>
-              <p class="lead">
-                Для доступа к API необходим ключ доступа. Он хранится на сервере в <code>configs/flask_se_thesis.conf</code> и не показывается в интерфейсе.
-              </p>
-            </li>
-            <li>
-              <p class="lead">
-                <a href="/files/upload.py">Скачайте Python скрипт</a> для загрузки работ
-              </p>
-            </li>
-            <li>
-              <p class="lead">Настройте скрипт под загружаемую работу (название, ФИО автора, год и т.д.)</p>
-            </li>
-            <li>
-              <p class="lead">Запустите скрипт</p>
-            </li>
-            <li>
-              <p class="lead">В случае успеха скрипт вернет "{"status":0,"string":"Success"}"</p>
-            </li>
-            <li>
-              <p class="lead">
-                Максимальный размер загружаемого файла 70 Мб (в /etc/nginx/sites-enabled/se.math.spbu.ru стоит client_max_body_size 70M;)
-              </p>
-            </li>
-            <li>
-              <p class="lead">
-                В случае ошибки вернет причину ошибки, например: {"status":500,"string":"Invalid secret key: fbe3a36f1fb3eff7aeeea5f18865c8f2"}
-              </p>
-            </li>
-            <li>
-              <p class="lead">
-                Все вновь загруженные работы помечаются как временные и доступны по адресу <a href="https://se.math.spbu.ru/theses_tmp.html" target="_blank">https://se.math.spbu.ru/theses_tmp.html</a>
-              </p>
-            </li>
-            <li>
-              <p class="lead">
-                Проверьте вновь загруженные работы и если все правильно, подтвердите их и они станут доступны в общем архиве
-              </p>
-            </li>
-            <li>
-              <p class="lead">
-                По всем вопросам и пожеланиям пишите мне в телеграм <a href="https://t.me/Zelenchuk">@Zelenchuk</a>
-              </p>
-            </li>
-          </ul>
+        <div class="col-md-4 mb-3">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">Пользователи</h5>
+              <p class="card-text small text-muted">Управление учётными записями</p>
+              <a href="{{ url_for('users.index_view') }}" class="card-link">Перейти</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">Сотрудники</h5>
+              <p class="card-text small text-muted">Преподаватели и руководители</p>
+              <a href="{{ url_for('staff.index_view') }}" class="card-link">Перейти</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">Архив ВКР</h5>
+              <p class="card-text small text-muted">Защищённые работы</p>
+              <a href="{{ url_for('thesis.index_view') }}" class="card-link">Перейти</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">Летняя школа</h5>
+              <p class="card-text small text-muted">Проекты и участники</p>
+              <a href="{{ url_for('summerschool.index_view') }}" class="card-link">Перейти</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">Новости</h5>
+              <p class="card-text small text-muted">Публикации и объявления</p>
+              <a href="{{ url_for('posts.index_view') }}" class="card-link">Перейти</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">Темы практик и ВКР</h5>
+              <p class="card-text small text-muted">Управление темами</p>
+              <a href="{{ url_for('diplomathemes.index_view') }}" class="card-link">Перейти</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">Компании</h5>
+              <p class="card-text small text-muted">Организации-партнёры</p>
+              <a href="{{ url_for('companies.index_view') }}" class="card-link">Перейти</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">Рецензирование</h5>
+              <p class="card-text small text-muted">Проверка тем</p>
+              <a href="{{ url_for('reviewdiplomathemes.index_view') }}"
+                 class="card-link">Перейти</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">Текущие работы</h5>
+              <p class="card-text small text-muted">Активные курсовые и дипломы</p>
+              <a href="{{ url_for('currentthesis.index_view') }}" class="card-link">Перейти</a>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
-  <section>
+  <section class="mt-4">
     <div class="container">
       <div class="row">
         <div class="col-lg-12">
-          <h4>Исходники сайта</h4>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col">
-          <p class="lead">
-            <a href="https://github.com/i1ya/spbu_se_site" target="_blank">Исходники сайта на github</a>, актульная версия лежит в ветке <a href="https://github.com/i1ya/spbu_se_site/tree/ver2_dev"
-    target="_blank">ver2_dev</a>
+          <h5>Загрузка ВКР</h5>
+          <p class="small text-muted">
+            Скрипт для загрузки работ: <a href="/files/upload.py">upload.py</a>.
+            Максимальный размер файла: 70 МБ.
+            Загруженные работы помечаются как временные и требуют подтверждения.
+            По вопросам пишите в Telegram администратору.
+          </p>
+          <h5 class="mt-3">Исходный код</h5>
+          <p class="small text-muted">
+            <a href="https://github.com/spbu-se/spbu_se_site" target="_blank">github.com/spbu-se/spbu_se_site</a>,
+            актуальная версия в ветке <a href="https://github.com/spbu-se/spbu_se_site/tree/current"
+    target="_blank">current</a>.
           </p>
         </div>
       </div>

@@ -12,7 +12,7 @@
   </table>
   <div>
     <a href="{{ url_for(endpoint + '.index_view') }}"
-       class="btn btn-outline-secondary">Back to list</a>
+       class="btn btn-secondary">Назад к списку</a>
     {% if can_edit %}
       <a href="{{ url_for(endpoint + '.edit_view', id=obj | attr(pk) ) }}"
          class="btn btn-outline-warning">Edit</a>

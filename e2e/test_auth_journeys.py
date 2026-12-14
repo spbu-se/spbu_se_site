@@ -34,7 +34,7 @@ def test_admin_login_opens_user_list(page, live_server):
 
     page.goto(f"{live_server}/admin/")
     page.wait_for_load_state("networkidle")
-    assert "Автоматизация загрузки ВКР и учебных практик" in page.content()
+    assert "Архив ВКР" in page.content()
 
 
 @pytest.mark.e2e
