@@ -132,7 +132,17 @@ class RestrictedCrudView(CrudView):
 
 
 class SeAdminModelViewUsers(RestrictedCrudView):
+    column_list = ("email", "last_name", "first_name", "middle_name", "role")
+    search_fields = ("email", "last_name", "first_name")
+    list_filter_columns = ("role",)
     column_display_pk = True
+    column_labels = {
+        "email": "Email",
+        "last_name": "Фамилия",
+        "first_name": "Имя",
+        "middle_name": "Отчество",
+        "role": "Роль",
+    }
     _exclude = [
         "password_hash",
         "current_thesises",
@@ -163,6 +173,7 @@ class SeAdminModelViewStaff(RestrictedCrudView):
             "coerce": str,
         },
     }
+    search_fields = ("official_email",)
 
 
 class SeAdminModelViewThesis(RestrictedCrudView):
@@ -170,17 +181,39 @@ class SeAdminModelViewThesis(RestrictedCrudView):
         "name_ru",
         "name_en",
         "author",
-        "supervisor_id",
         "publish_year",
-        "recomended",
-        "temporary",
         "review_status",
-        "download_thesis",
-        "download_presentation",
     )
+    search_fields = ("name_ru", "name_en")
+    list_filter_columns = ("review_status",)
+    column_labels = {
+        "name_ru": "Название (рус.)",
+        "name_en": "Название (англ.)",
+        "author": "Автор",
+        "publish_year": "Год",
+        "review_status": "Статус проверки",
+        "supervisor_id": "Руководитель",
+        "recomended": "Рекомендована",
+        "temporary": "Временная",
+        "download_thesis": "Скачиваний работы",
+        "download_presentation": "Скачиваний презентации",
+    }
 
 
 class SeAdminModelViewSummerSchool(RestrictedCrudView):
+    column_list = ("project_name", "year", "tech", "advisors")
+    search_fields = ("project_name", "tech", "advisors")
+    list_filter_columns = ("year",)
+    column_labels = {
+        "project_name": "Проект",
+        "year": "Год",
+        "tech": "Технологии",
+        "advisors": "Руководители",
+        "description": "Описание",
+        "repo": "Репозиторий",
+        "demos": "Демо",
+        "requirements": "Требования",
+    }
     form_overrides = {"description": TextAreaField, "repo": TextAreaField, "demos": TextAreaField}
     form_widget_args = {
         "description": {"rows": 10, "style": "font-family: monospace; width: 680px;"},
@@ -194,7 +227,20 @@ class SeAdminModelViewSummerSchool(RestrictedCrudView):
 
 
 class SeAdminModelViewNews(RestrictedCrudView):
-    pass
+    column_list = ("title", "created_on", "author_id", "type", "votes")
+    search_fields = ("title",)
+    list_filter_columns = ("type",)
+    column_labels = {
+        "title": "Заголовок",
+        "created_on": "Дата",
+        "author_id": "Автор",
+        "type": "Тип",
+        "votes": "Голоса",
+        "text": "Текст",
+        "uri": "Ссылка",
+        "views": "Просмотры",
+        "rank": "Рейтинг",
+    }
 
 
 class _ActiveStaffSupervisorMixin(CrudView):
@@ -539,6 +585,7 @@ class SeAdminModelViewCurrentThesis(_ActiveStaffSupervisorMixin, RestrictedCrudV
         "deleted",
         "status",
     )
+    search_fields = ("title",)
     column_labels = {
         "title": "Название темы",
         "user_id": "Студент",
